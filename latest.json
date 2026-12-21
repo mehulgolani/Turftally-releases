@@ -1,7 +1,7 @@
 {
- "code": 38,
- "name": "1.8",
- "size": 3055761,
- "sha": "dce41eeb0d5d2c68ad511ef1fe49a100944a540df2b448565be4524628f00f55",
- "notes": "Nearby mode over Bluetooth when the internet drops"
+ "code": 39,
+ "name": "1.9",
+ "size": 3057313,
+ "sha": "c7172935d74ae7b0b4b00b73f7d2434a52b163347e90c93abb13d92a3f7c9000",
+ "notes": "Updates now download from GitHub"
 }
