@@ -3,5 +3,5 @@
  "name": "1.9",
  "size": 3057313,
  "sha": "c7172935d74ae7b0b4b00b73f7d2434a52b163347e90c93abb13d92a3f7c9000",
- "notes": "Updates now download from GitHub"
+ "notes": "Updates now download from GitHub. The owner can install new versions from the App admin panel in one tap."
 }
