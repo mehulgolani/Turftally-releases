@@ -1,6 +1,6 @@
 # TurfTally releases
 
-Android APKs of TurfTally, the box cricket scorer. Download the newest APK from the **Releases** page.
+Android APKs of TurfTally, the box cricket scorer. Download the newest APK from the `apk` folder.
 
 The app updates itself from here: the group owner releases a version in the app, and everyone else gets "Update ready" in Settings → App update.
 
