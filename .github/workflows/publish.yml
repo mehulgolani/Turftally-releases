@@ -1,0 +1,66 @@
+# Publishes a TurfTally APK. Runs only when a branch named publish/<version> is pushed.
+# The branch carries upload/: version, sha256, notes.md and the APK split into part.* files.
+# The robot checks the APK (size, SHA-256, signing key, package, version), creates the GitHub release,
+# copies the APK to apk/ and updates latest.json on main (the app reads those), then deletes the branch.
+name: Publish TurfTally
+on:
+  push:
+    branches: ["publish/**"]
+permissions:
+  contents: write
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      KEY: 43dae4954fdb2b4ddd388fb9fd7f4dee17ac9184ef8402d1b7cdc190f70f0ccc
+    steps:
+      - uses: actions/checkout@v6
+      - name: Join and check the APK
+        run: |
+          set -euo pipefail
+          V=$(cat upload/version)
+          [[ "$V" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
+          APK="TurfTally-v$V.apk"
+          cat upload/part.* > "/tmp/$APK"
+          echo "$(cat upload/sha256)  /tmp/$APK" | sha256sum -c -
+          T=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$T/apksigner" verify --print-certs "/tmp/$APK" > /tmp/cert.txt
+          grep -q "SHA-256 digest: $KEY" /tmp/cert.txt
+          "$T/aapt" dump badging "/tmp/$APK" > /tmp/info.txt
+          grep -q "^package: name='com.mehul.boxcricket' .*versionName='$V'" /tmp/info.txt
+          CODE=$(sed -n "s/^package: .*versionCode='\([0-9]*\)'.*/\1/p" /tmp/info.txt)
+          echo "V=$V" >> "$GITHUB_ENV"; echo "APK=$APK" >> "$GITHUB_ENV"; echo "CODE=$CODE" >> "$GITHUB_ENV"
+      - name: Publish the release
+        run: |
+          set -euo pipefail
+          if [ -e upload/test ]; then echo "Test only, nothing published"; exit 0; fi
+          cp upload/notes.md /tmp/notes.md
+          gh release create "v$V" "/tmp/$APK" --draft --target main --title "TurfTally $V" --notes-file /tmp/notes.md
+          gh release edit "v$V" --draft=false --latest
+      - name: Update apk/ and latest.json on main
+        run: |
+          set -euo pipefail
+          if [ -e upload/test ]; then exit 0; fi
+          git fetch --depth 1 origin main
+          git checkout -B main origin/main
+          mkdir -p apk
+          cp "/tmp/$APK" "apk/$APK"
+          python3 - <<PY
+          import json, hashlib, os
+          d = open('apk/$APK', 'rb').read()
+          notes = open('/tmp/notes.md').read().strip().splitlines()
+          json.dump({'code': int('$CODE'), 'name': '$V', 'size': len(d), 'sha': hashlib.sha256(d).hexdigest(),
+                     'notes': (notes[0] if notes else '')[:300]}, open('latest.json', 'w'), indent=1)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apk latest.json
+          git diff --cached --quiet || git commit -m "TurfTally $V"
+          git push origin main
+      - name: Remove the upload branch
+        if: always()
+        run: git push origin --delete "$GITHUB_REF_NAME"
