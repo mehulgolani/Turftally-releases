@@ -1,7 +1,7 @@
 {
- "code": 41,
- "name": "1.9.2",
- "size": 3743901,
- "sha": "48556527d6e0209e650b3ae3ea5a0caf0f8cba2ea1b9e552db2e932bcffe8591",
- "notes": "New Night wicket logo, on your phone and inside the app."
+ "code": 42,
+ "name": "1.9.3",
+ "size": 3747209,
+ "sha": "0be482b16b2d196b60d0a562cac076aa720fac85e09b2336dc361efb504145cf",
+ "notes": "Multi scoring fix: the next bowler, strike swaps, new players and overs changes now show on every phone straight away, so no run is missed."
 }
