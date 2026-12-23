@@ -1,7 +1,7 @@
 {
- "code": 42,
- "name": "1.9.3",
- "size": 3747209,
- "sha": "0be482b16b2d196b60d0a562cac076aa720fac85e09b2336dc361efb504145cf",
- "notes": "Multi scoring fix: the next bowler, strike swaps, new players and overs changes now show on every phone straight away, so no run is missed."
+ "code": 43,
+ "name": "1.9.4",
+ "size": 3753985,
+ "sha": "de281265f7f87645b6eafb58423d8a1c5f42c2a8569a9a8e8355b1fec022c23a",
+ "notes": "Bug fixes: no more crashes after watching a match, finished matches always save, Undo works after the match ends, and a live match is never replaced without asking."
 }
