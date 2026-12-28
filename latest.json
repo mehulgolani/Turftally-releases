@@ -1,7 +1,7 @@
 {
- "code": 43,
- "name": "1.9.4",
- "size": 3753985,
- "sha": "de281265f7f87645b6eafb58423d8a1c5f42c2a8569a9a8e8355b1fec022c23a",
- "notes": "Bug fixes: no more crashes after watching a match, finished matches always save, Undo works after the match ends, and a live match is never replaced without asking."
+ "code": 44,
+ "name": "1.9.5",
+ "size": 3756641,
+ "sha": "19a5743ccc8a2056a19c013f0cf76774d2b417e09a59be8b11b9eb3f36f28ff9",
+ "notes": "Bug fixes: Pass scoring requests now show on every screen, long matches keep your old matches, your group matches show on a second phone, and deleted matches stay deleted."
 }
