@@ -1,7 +1,7 @@
 {
- "code": 44,
- "name": "1.9.5",
- "size": 3756641,
- "sha": "19a5743ccc8a2056a19c013f0cf76774d2b417e09a59be8b11b9eb3f36f28ff9",
- "notes": "Bug fixes: Pass scoring requests now show on every screen, long matches keep your old matches, your group matches show on a second phone, and deleted matches stay deleted."
+ "code": 45,
+ "name": "1.9.6",
+ "size": 3762289,
+ "sha": "086727a37abf885015d3cd154a30cff8ac3d1757a1b549102a83851523246505",
+ "notes": "Bug fixes: every ball and Undo is kept even if the app closes at once, your players and matches stay safe when a group code is wrong, and one account now works properly on two phones."
 }
